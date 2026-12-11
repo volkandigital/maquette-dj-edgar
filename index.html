@@ -125,17 +125,20 @@ nav .bk{text-decoration:none;font-weight:700;font-size:15px;border-bottom:2px so
 .sc figure img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .4s,transform .6s}
 .sc li:hover figure img{filter:none;transform:scale(1.04)}
 .sc .club figure{background:none}
+.st{margin:10px 0 0;font-size:15px;color:var(--mute);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.st b{font:800 clamp(18px,2vw,24px)/1 "Big Shoulders Display",sans-serif;text-transform:uppercase;color:#fff;background:var(--blue);padding:4px 8px 3px}
 .sc li:first-child{border-top:1px solid var(--line)}
 .sc h3{font-size:clamp(56px,11vw,168px);transition:color .25s}
 .sc li:hover h3{color:var(--blue)}
 .sc li span{font-size:15px;color:var(--mute);white-space:nowrap}
 .sc .club h3{font-size:clamp(32px,5vw,64px);color:var(--mute)}
 @media(hover:none){.sc figure img{filter:none}}
-@media(max-width:600px){.sc li{grid-template-columns:76px minmax(0,1fr);row-gap:2px}.sc li span{grid-column:2;margin-top:-6px}.sc h3{font-size:clamp(40px,13vw,56px)}.sc li figure{grid-row:span 2}.sc .club h3{font-size:30px}}
+@media(max-width:600px){.sc li{grid-template-columns:76px minmax(0,1fr);row-gap:2px}.sc li>span{display:none}.sc h3{font-size:clamp(40px,13vw,56px)}.sc li figure{grid-row:span 2}.sc .club h3{font-size:30px}}
 </style>
 <section class="sec sc pad" id="showcases">
   <p class="lab">Aux platines pour leurs showcases · photos des artistes publiées avec leur accord</p>
   <ol id="sc"></ol>
+  <p class="lab" style="margin:16px 0 0;font-size:13px">Certifications SNEP et palmarès des Flammes, d'après la presse musicale (décembre 2026).</p>
 </section>
 
 <style>
@@ -349,7 +352,7 @@ const MAIL='booking@djedgar.fr';
 const run=['Landy','La Mano 1.9','R2','Le Ruby Club','Open format','Nord'].map(n=>`<span>${n}</span>`).join('');
 $('mq').innerHTML=run+run;
 
-$('sc').innerHTML=[['Landy','landy'],['La Mano 1.9','la-mano'],['R2','r2']].map(s=>`<li class="rv"><figure class="grain"><img src="img/${s[1]}.jpg" alt="${s[0]}" loading="lazy" width="480" height="600"></figure><h3>${s[0]}</h3><span>Showcase</span></li>`).join('')+`<li class="club rv"><figure></figure><h3>Le Ruby Club</h3><span>Club</span></li>`;
+$('sc').innerHTML=[['Landy','landy','Disque de platine','album « A-One »'],['La Mano 1.9','la-mano','Révélation masculine','Les Flammes 2025 · 2 singles d\u2019or'],['R2','r2','Single de diamant','« Ruinart », en moins de 4 mois']].map(s=>`<li class="rv"><figure class="grain"><img src="img/${s[1]}.jpg" alt="${s[0]}" loading="lazy" width="480" height="600"></figure><div><h3>${s[0]}</h3><p class="st"><b>${s[2]}</b>${s[3]}</p></div><span>Showcase</span></li>`).join('')+`<li class="club rv"><figure></figure><div><h3>Le Ruby Club</h3></div><span>Club</span></li>`;
 
 let w='';for(let k=0;k<70;k++){const v=22+Math.abs(Math.sin(k*.55)*48+Math.sin(k*.17)*28);w+=`<i style="height:${Math.min(100,v)}%"></i>`}$('wv').innerHTML=w;
 
